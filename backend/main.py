@@ -4,7 +4,7 @@
     run.bat
     또는  uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000
 
-기상청 API 를 쓰려면 환경변수 KMA_SERVICE_KEY 를 설정하세요 (없으면 Open-Meteo 사용).
+데이터 출처: 기상청(KMA) 초단기실황. 프로젝트 루트 .env 의 KMA_SERVICE_KEY 가 필요합니다.
 """
 from __future__ import annotations
 
@@ -18,15 +18,23 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
-from fastapi import FastAPI, Query
+from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from backend import db
 from backend.logbuf import get_logs, log
-from backend.weather import Weather, get_weather
+from backend.weather import KMAError, Weather, get_weather as _get_weather
 
 FRONTEND_DIR = ROOT_DIR / "frontend"
+
+
+def get_weather(force: bool = False) -> Weather:
+    """기상청 조회 실패(캐시도 없음)는 500 이 아니라 502 로 알린다."""
+    try:
+        return _get_weather(force)
+    except KMAError as e:
+        raise HTTPException(status_code=502, detail=str(e)) from None
 
 
 @asynccontextmanager

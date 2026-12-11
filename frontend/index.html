@@ -26,7 +26,13 @@
   <section class="main">
     <div class="card">
       <h2>실시간 기상 데이터 분석 · 온도 트렌드</h2>
-      <div class="now"><span class="temp" id="n-temp">–</span><span class="cond" id="n-cond">불러오는 중…</span></div>
+      <div class="now">
+        <div class="icon" id="n-icon">⛅</div>
+        <div>
+          <div class="temp" id="n-temp">–</div>
+          <div class="cond"><span id="n-cond">불러오는 중…</span><span class="src" id="n-src"></span></div>
+        </div>
+      </div>
       <svg id="chart" viewBox="0 0 600 200" preserveAspectRatio="none"></svg>
       <div class="meta" id="meta"></div>
     </div>
