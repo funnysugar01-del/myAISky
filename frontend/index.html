@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>myAISky</title>
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1>myAISky</h1>
+      <div class="sub">AI Weather &amp; Agent Monitoring Dashboard</div>
+    </div>
+    <div class="badge"><span class="dot"></span>24/7 Sandbox Active</div>
+  </header>
+
+  <section class="stats">
+    <div class="card stat"><div class="label">현재 기온</div><div class="value" id="s-temp">–</div></div>
+    <div class="card stat"><div class="label">체감 온도</div><div class="value" id="s-feel">–</div></div>
+    <div class="card stat"><div class="label">습도</div><div class="value" id="s-hum">–</div></div>
+    <div class="card stat"><div class="label">풍속</div><div class="value" id="s-wind">–</div></div>
+  </section>
+
+  <section class="main">
+    <div class="card">
+      <h2>실시간 기상 데이터 분석 · 온도 트렌드</h2>
+      <div class="now"><span class="temp" id="n-temp">–</span><span class="cond" id="n-cond">불러오는 중…</span></div>
+      <svg id="chart" viewBox="0 0 600 200" preserveAspectRatio="none"></svg>
+      <div class="meta" id="meta"></div>
+    </div>
+    <div class="log">
+      <h2>AI 에이전트 실시간 로그 <small>● LIVE</small></h2>
+      <div id="logbox"></div>
+    </div>
+  </section>
+
+  <section class="card control">
+    <h2>Manual Control Panel</h2>
+    <div class="btns">
+      <button id="b-sync">데이터 동기화</button>
+      <button id="b-report" class="alt">리포트 생성</button>
+    </div>
+  </section>
+  <div id="report"></div>
+</div>
+<script src="/static/js/app.js"></script>
+</body>
+</html>
